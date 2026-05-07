@@ -50,3 +50,12 @@ round 8:
 round 9:
 1、在Controller接口中，所有使用到catalogId参数的地方都必须先校验Catalog是否存在，如果不存在则抛异常
 2、接口修改完之后做好自测，自测没问题同步修改Service和Controller的测试代码
+
+round 10:
+1、请将当前项目代码推送到github
+2、我已经在github创建好了repo，请你帮我执行：
+git remote add origin https://github.com/BeginsWithOneStep/book-catalog-service-test.git
+git push -u origin main
+
+round 11:
+1、我当前目录下的prompt_process.txt也需要提交，请你在gitignore文件中移除这个文件，并且提交到github
