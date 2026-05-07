@@ -27,4 +27,3 @@ application-local.yml
 
 # Claude Code
 .claude/
-prompt_process.txt

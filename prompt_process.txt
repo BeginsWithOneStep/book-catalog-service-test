@@ -1,0 +1,52 @@
+round 1：
+我要在当前目录下开发一个Springboot后端服务，我的要求如下，你必须严格遵循：
+1、Springboot版本选择3.x 的release版本
+2、微服务的名字为：book-catalog-service
+3、Controller层接口采用RESTful风格开发
+4、后端包含Book和Catalog的Entity对象，他们的关系如下：
+  4.1、每个Book只属于一个Catalog，一个Catalog下可以包含多个Book对象
+  4.2、Book和Catalog类必须包含的属性有：id,name,create_time,update_time
+  4.3、使用Builder创建者模式来构造Book和Catalog
+5、基于第4点要求，Controller层必须包含的接口有：
+  5.1、根据book id查询Book详情
+  5.2、根据catalog id 查询Catalog详情
+  5.3、根据catalog id查询Book列表
+  5.4、其他Book和Catalog的增删改查接口
+  5.5、接口采用统一返回值形式给client，如命名为RestResult，包含code，msg，data 三个字段，所有接口均使用RestResult返回
+  5.6、创建对应的VO对象，比如BookVO用来表示book详情，设置到RestResult中的data属性上
+  5.7、采用工厂模式创建BookVO，VatalogVO等
+6、无需对接数据库服务，所有的操作在内存中完成，比如采用Map来保存
+7、你只需要生成Controller，Service层的代码
+8、接口开发完成后请你先自测接口代码，确保接口没有报错并且逻辑正确
+
+round 2：
+1、给项目添加标准的application.yaml配置文件，服务名称配置为：book-catalog-service
+
+round 3:
+1、请你依据当前的接口逻辑补充Book和Catalog实体类，并且放在entity包中
+2、在Factory创建VO对象需要从entity对象转换得来
+3、Controller层的参数不允许使用Map，请创建对应的dto来接收参数
+4、改动代码之前充分熟悉上下文代码，改完之后需要你对Controller层代码进行自测
+
+round 4:
+1、给Controller接口增加对应的注释
+2、代码里面的魔法值统一新建常量类来管理，保持代码规范整洁
+
+round 5:
+1、Controller接口上面uri的定义无需使用常量来定义，请你回退这部分代码，别的常量定义保留
+
+round 6:
+1、请针对Service层代码生成Unit测试，测试完成恢复数据，不要造成数据污染
+
+round 7:
+1、请你再次检查Service单元测试，是否造成数据污染
+2、我发现你单元测试里面对于Catalog的name参数校验了is blank 和is empty，但是Service层代码对于name参数只校验了isBlank，请确认参数是否被正确校验，是否有逻辑漏洞
+
+round 8:
+1、请你针对Controller层代码生成 APi Test
+2、测试完成删除脏数据，不要造成数据污染
+3、请使用Mock测试
+
+round 9:
+1、在Controller接口中，所有使用到catalogId参数的地方都必须先校验Catalog是否存在，如果不存在则抛异常
+2、接口修改完之后做好自测，自测没问题同步修改Service和Controller的测试代码
